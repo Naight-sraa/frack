@@ -5,7 +5,7 @@
 **Frack** is a privacy-focused photo analyzer with four stages, in one command:
 
 1. **AI-image detection** — is this image AI-generated? If yes, it shows the evidence: the probable generator and, when present, the *actual generation prompt* left in the metadata (Automatic1111/ComfyUI/NovelAI/C2PA Content Credentials).
-2. **Apa Bahayanya?** ("what's the danger?") — what a bad actor could learn from this file, in plain language, with a 0–100 privacy risk score.
+2. **What's the Danger?** — what a bad actor could learn from this file, in plain language, with a 0–100 privacy risk score.
 3. **Full metadata inventory** — every EXIF/text tag, grouped and readable.
 4. **`frack clean`** — strip the metadata, *then verify* the output file is actually clean (before/after comparison, GPS check).
 
@@ -13,16 +13,14 @@
 🔴 THIS IMAGE IS AI      generator: Stable Diffusion    prompt: "beautiful landscape..."
 🔴 DEVICE LOCATION       -6.28, 106.81 — ±5 m — open on a map
 🟡 LATE-NIGHT PATTERN    taken at 02:14 — strangers know you're active at these hours
-Privacy risk score: 82/100 — BAHAYA
+Privacy risk score: 82/100 — DANGER
 ```
-
-Risk levels stay in Indonesian on purpose — **AMAN / WASPADA / BAHAYA** — part of the tool's identity.
 
 ## Why Frack?
 
 Most EXIF tools show raw tags. Most cleaners say "done" without proof. Frack does three things differently:
 
-1. **It translates metadata into threat.** `GPSLatitude: 6°12'0"` means nothing to most people. *"A stranger can pinpoint a spot ±5 m from your home"* means everything. That's what the **Apa Bahayanya?** report is for.
+1. **It translates metadata into threat.** `GPSLatitude: 6°12'0"` means nothing to most people. *"A stranger can pinpoint a spot ±5 m from your home"* means everything. That's what the danger report is for.
 2. **It detects AI images through metadata forensics** — and is honest about the limit: a *stripped* AI image can't be caught from metadata alone. Frack says so instead of pretending.
 3. **Its cleaner verifies itself.** Every `frack clean` ends with a before/after table proving the GPS is really gone. For JPEG it's **lossless**: APP1 segments are cut at the byte level, no re-encoding, no quality loss.
 
@@ -59,10 +57,10 @@ Example `frack scan` (sections in order):
   📌 Evidence  AI keywords in metadata: automatic1111, sdxl
   💬 AI prompt  beautiful landscape, golden hour, masterpiece
 
-── 2 · APA BAHAYANYA? ──
+── 2 · WHAT'S THE DANGER? ──
   🔴 DEVICE LOCATION DETECTED ...
   🟡 LATE-NIGHT PATTERN ...
-  Privacy risk score: 82/100 — BAHAYA
+  Privacy risk score: 82/100 — DANGER
 
 ── 3 · FULL METADATA ──
   Group   Tag              Value
@@ -94,13 +92,13 @@ Example `frack scan` (sections in order):
 
 | Score | Level |
 |---|---|
-| 0–29 | 🟢 AMAN |
-| 30–59 | 🟡 WASPADA |
-| 60–100 | 🔴 BAHAYA |
+| 0–29 | 🟢 SAFE |
+| 30–59 | 🟡 CAUTION |
+| 60–100 | 🔴 DANGER |
 
 ## Ethics & legal
 
-Frack is a **defensive, privacy-education tool**. It reads only files you give it; it never uploads, scans others' devices, or claims forensic certainty. Use it on your own files or files you're authorized to analyze. The Apa Bahayanya? report exists to *protect* people — please keep it that way.
+Frack is a **defensive, privacy-education tool**. It reads only files you give it; it never uploads, scans others' devices, or claims forensic certainty. Use it on your own files or files you're authorized to analyze. The danger report exists to *protect* people — please keep it that way.
 
 ## Development
 

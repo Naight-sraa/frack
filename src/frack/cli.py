@@ -2,7 +2,7 @@
 
 Output order (as designed):
   1. AI detection        → "not AI" or "AI + its AI EXIF/prompt evidence"
-  2. Apa Bahayanya?      → privacy risk report from a stalker's point of view
+  2. What's the Danger?  → privacy risk report from a stalker's point of view
   3. Full metadata       → complete inventory
   4. `frack clean`       → the cleaner (separate command, with verification)
 """
@@ -24,16 +24,16 @@ from .frack_report import build_report
 app = typer.Typer(
     name="frack",
     help="Frack (Foto tRACKer) — what does your photo leak? AI-image detection, "
-         "the Apa Bahayanya? risk report, full metadata, and a verified cleaner.",
+         "the danger report, full metadata, and a verified cleaner.",
     no_args_is_help=True,
     add_completion=False,
 )
 console = Console()
 
 LEVEL_STYLE = {
-    "AMAN": "green",
-    "WASPADA": "yellow",
-    "BAHAYA": "bold red",
+    "SAFE": "green",
+    "CAUTION": "yellow",
+    "DANGER": "bold red",
 }
 
 
@@ -47,7 +47,7 @@ def scan(
     json_out: bool = typer.Option(False, "--json", help="Machine-readable output"),
     no_exif: bool = typer.Option(False, "--no-exif", help="Skip section 3 (full metadata)"),
 ):
-    """Analyze an image: 1) AI check  2) Apa Bahayanya?  3) full metadata."""
+    """Analyze an image: 1) AI check  2) What's the Danger?  3) full metadata."""
     console.print(Rule(f"[bold]Frack — Foto tRACKer[/bold] · {file.name}"))
     console.print(f"[dim]file: {file} · size: {file.stat().st_size:,} bytes[/dim]\n")
 
@@ -64,7 +64,7 @@ def scan(
                 "negative_prompt": ai.negative_prompt, "evidence": ai.evidence,
                 "c2pa": ai.c2pa,
             },
-            "apa_bahayanya": {
+            "danger_report": {
                 "score": preman.score, "level": preman.level,
                 "summary": preman.summary,
                 "findings": [{"icon": i, "title": t, "detail": d}
@@ -105,8 +105,8 @@ def scan(
         t.add_row("[dim]ℹ[/dim]", f"[dim]{n}[/dim]")
     console.print(t)
 
-    # ---- 2. APA BAHAYANYA? ----
-    section("2 · APA BAHAYANYA? — what a stranger could learn from this file")
+    # ---- 2. WHAT'S THE DANGER? ----
+    section("2 · WHAT'S THE DANGER? — what a stranger could learn from this file")
     if preman.findings:
         for icon, title, detail in preman.findings:
             console.print(f"  {icon}  [bold]{title}[/bold]")

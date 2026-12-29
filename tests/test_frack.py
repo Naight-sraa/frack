@@ -118,21 +118,21 @@ def test_png_text_chunks_listed(tmp_path):
 
 # ---------------- Laporan Preman ----------------
 
-def test_preman_bahaya_when_gps(tmp_path):
+def test_danger_level_when_gps(tmp_path):
     p = make_jpeg(tmp_path, gps=(b"N", (6.0, 12.0, 0.0), b"E", (106.0, 48.0, 0.0)),
                   datetime_original="2026:12:23 02:15:00")
     meta = read_metadata(p)
     r = build_report(meta)
-    assert r.level == "BAHAYA"
+    assert r.level == "DANGER"
     titles = [t for _, t, _ in r.findings]
     assert any("LOCATION" in t for t in titles)
     assert any("LATE-NIGHT" in t for t in titles)
 
 
-def test_preman_aman_when_clean(tmp_path):
+def test_safe_level_when_clean(tmp_path):
     p = make_jpeg(tmp_path)
     r = build_report(read_metadata(p))
-    assert r.level == "AMAN"
+    assert r.level == "SAFE"
     assert r.score < 30
 
 

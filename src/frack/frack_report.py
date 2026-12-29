@@ -1,8 +1,7 @@
-"""Apa Bahayanya? — the privacy risk report from a stalker's point of view.
+"""What's the Danger? — the privacy risk report from a stalker's point of view.
 
 Turns a metadata inventory into: "if a bad person gets this file, what can
-they learn about you?" with a 0-100 risk score. (Levels stay Indonesian on
-purpose — AMAN / WASPADA / BAHAYA is part of the tool's identity.)
+they learn about you?" with a 0-100 risk score.
 """
 import re
 from dataclasses import dataclass, field
@@ -13,7 +12,7 @@ from .frack_exif import Metadata
 @dataclass
 class Preman:
     score: int = 0                      # 0..100
-    level: str = "AMAN"                 # AMAN / WASPADA / BAHAYA
+    level: str = "SAFE"                 # SAFE / CAUTION / DANGER
     findings: list = field(default_factory=list)  # (icon, title, detail)
     summary: str = ""
 
@@ -94,12 +93,12 @@ def build_report(meta: Metadata, is_ai: bool = False) -> Preman:
 
     # Level & summary
     if r.score >= 60:
-        r.level = "BAHAYA"
+        r.level = "DANGER"
         r.summary = "Do NOT share as-is — clean it first with `frack clean`."
     elif r.score >= 30:
-        r.level = "WASPADA"
+        r.level = "CAUTION"
         r.summary = "Real leaks here — consider `frack clean` before sharing."
     else:
-        r.level = "AMAN"
+        r.level = "SAFE"
         r.summary = "Relatively safe to share."
     return r
