@@ -125,8 +125,8 @@ def test_preman_bahaya_when_gps(tmp_path):
     r = build_report(meta)
     assert r.level == "BAHAYA"
     titles = [t for _, t, _ in r.findings]
-    assert any("LOKASI" in t for t in titles)
-    assert any("BEGADANG" in t for t in titles)
+    assert any("LOCATION" in t for t in titles)
+    assert any("LATE-NIGHT" in t for t in titles)
 
 
 def test_preman_aman_when_clean(tmp_path):
@@ -139,7 +139,7 @@ def test_preman_aman_when_clean(tmp_path):
 def test_preman_ai_note(tmp_path):
     p = make_jpeg(tmp_path)
     r = build_report(read_metadata(p), is_ai=True)
-    assert any("BUKAN FOTO ASLI" in t for _, t, _ in r.findings)
+    assert any("NOT A REAL PHOTO" in t for _, t, _ in r.findings)
 
 
 # ---------------- Cleaner ----------------

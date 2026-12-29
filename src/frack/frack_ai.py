@@ -114,7 +114,7 @@ def analyze(path: Path) -> AiResult:
     try:
         fmt = (Image.open(path).format or "").upper()
     except Exception:
-        res.notes.append("file tidak bisa dibuka sebagai gambar")
+        res.notes.append("file could not be opened as an image")
         return res
 
     text = read_text_signals(path)
@@ -165,7 +165,7 @@ def analyze(path: Path) -> AiResult:
         res.generator = gen.title()
 
     res.notes.append(
-        "Deteksi berbasis metadata: gambar AI yang sudah di-strip tetap tidak "
-        "terdeteksi — ini keterbatasan yang jujur, bukan klaim forensik piksel."
+        "Metadata-based detection: a stripped AI image stays undetected — "
+        "an honest limitation, not a pixel-forensics claim."
     )
     return res

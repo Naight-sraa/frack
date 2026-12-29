@@ -91,6 +91,6 @@ def _verify(res: CleanResult) -> None:
     res.verified = after.gps_dec is None and after.count <= 2
     if not res.verified:
         res.notes.append(
-            "verifikasi: masih ada metadata tersisa — beberapa format menyimpan "
-            "data di tempat yang tidak bisa dipangkas pustaka ini"
+            "verification: metadata still remains — some formats store data "
+            "where this library cannot reach"
         )
