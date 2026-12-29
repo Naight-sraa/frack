@@ -111,4 +111,5 @@ CI runs the suite on Python 3.9/3.11/3.12 (`.github/workflows/ci.yml`). The test
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). 
+by naightsraa
