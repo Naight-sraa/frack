@@ -10,7 +10,7 @@ from .frack_exif import Metadata
 
 
 @dataclass
-class Preman:
+class RiskReport:
     score: int = 0                      # 0..100
     level: str = "SAFE"                 # SAFE / CAUTION / DANGER
     findings: list = field(default_factory=list)  # (icon, title, detail)
@@ -26,8 +26,8 @@ CURIOUS_HOURS = list(range(1, 6))       # 01:00-05:59 — late-night pattern
 WORK_HOURS = list(range(9, 17))         # routine signals
 
 
-def build_report(meta: Metadata, is_ai: bool = False) -> Preman:
-    r = Preman()
+def build_report(meta: Metadata, is_ai: bool = False) -> RiskReport:
+    r = RiskReport()
 
     # 1. GPS — the big one
     if meta.gps_dec:

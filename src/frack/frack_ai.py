@@ -123,12 +123,12 @@ def analyze(path: Path) -> AiResult:
     # 1. C2PA / content credentials (raw byte markers)
     res.c2pa = any(m in text.encode("latin-1", errors="ignore") for m in C2PA_MARKERS)
     if res.c2pa:
-        res.evidence.append("C2PA Content Credentials terdeteksi di file")
+        res.evidence.append("C2PA Content Credentials detected in this file")
 
     # 2. Keyword hits in text metadata
     hits, prompt, neg = _classify_text(text)
     if hits:
-        res.evidence.append(f"keyword AI di metadata: {', '.join(hits[:6])}")
+        res.evidence.append(f"AI keywords in metadata: {', '.join(hits[:6])}")
 
     # 3. PNG generation-parameter chunks
     if fmt == "PNG":
@@ -143,7 +143,7 @@ def analyze(path: Path) -> AiResult:
             if key in info and isinstance(info[key], str):
                 p_hits, p_prompt, p_neg = _classify_text(info[key])
                 if p_hits or key.lower() in ("prompt", "parameters", "workflow"):
-                    res.evidence.append(f"chunk PNG '{key}' memuat parameter generasi")
+                    res.evidence.append(f"PNG chunk '{key}' carries generation parameters")
                     if not prompt and p_prompt:
                         prompt = p_prompt
                     if not neg and p_neg:

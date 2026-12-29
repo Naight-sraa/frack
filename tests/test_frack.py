@@ -116,7 +116,7 @@ def test_png_text_chunks_listed(tmp_path):
     assert "prompt" in tags
 
 
-# ---------------- Laporan Preman ----------------
+# ---------------- Risk report ----------------
 
 def test_danger_level_when_gps(tmp_path):
     p = make_jpeg(tmp_path, gps=(b"N", (6.0, 12.0, 0.0), b"E", (106.0, 48.0, 0.0)),
@@ -136,7 +136,7 @@ def test_safe_level_when_clean(tmp_path):
     assert r.score < 30
 
 
-def test_preman_ai_note(tmp_path):
+def test_report_ai_note(tmp_path):
     p = make_jpeg(tmp_path)
     r = build_report(read_metadata(p), is_ai=True)
     assert any("NOT A REAL PHOTO" in t for _, t, _ in r.findings)

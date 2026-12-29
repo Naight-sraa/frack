@@ -53,7 +53,7 @@ def scan(
 
     meta = read_metadata(file)
     ai = analyze_ai(file)
-    preman = build_report(meta, is_ai=bool(ai.is_ai))
+    report = build_report(meta, is_ai=bool(ai.is_ai))
 
     if json_out:
         payload = {
@@ -65,10 +65,10 @@ def scan(
                 "c2pa": ai.c2pa,
             },
             "danger_report": {
-                "score": preman.score, "level": preman.level,
-                "summary": preman.summary,
+                "score": report.score, "level": report.level,
+                "summary": report.summary,
                 "findings": [{"icon": i, "title": t, "detail": d}
-                             for i, t, d in preman.findings],
+                             for i, t, d in report.findings],
             },
             "metadata": {
                 "count": meta.count, "gps": meta.gps_dec, "map_link": meta.map_link,
@@ -107,14 +107,14 @@ def scan(
 
     # ---- 2. WHAT'S THE DANGER? ----
     section("2 · WHAT'S THE DANGER? — what a stranger could learn from this file")
-    if preman.findings:
-        for icon, title, detail in preman.findings:
+    if report.findings:
+        for icon, title, detail in report.findings:
             console.print(f"  {icon}  [bold]{title}[/bold]")
             console.print(f"      {detail}\n")
-    style = LEVEL_STYLE.get(preman.level, "white")
-    console.print(f"  [bold]Privacy risk score: {preman.score}/100 — "
-                  f"[{style}]{preman.level}[/{style}][/bold]")
-    console.print(f"  [dim]{preman.summary}[/dim]\n")
+    style = LEVEL_STYLE.get(report.level, "white")
+    console.print(f"  [bold]Privacy risk score: {report.score}/100 — "
+                  f"[{style}]{report.level}[/{style}][/bold]")
+    console.print(f"  [dim]{report.summary}[/dim]\n")
 
     # ---- 3. FULL METADATA ----
     if not no_exif:
